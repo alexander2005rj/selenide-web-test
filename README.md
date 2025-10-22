@@ -1,8 +1,8 @@
 # Selenide Web Test — Blog do Agibank
 
-> Automação de testes de API para a **Blog do Agibank** usando **Java 17 + Maven + TestNG + Selenide + Allure**.
+> Automação de testes de WEB para a **Blog do Agibank** usando **Java 17 + Maven + TestNG + Selenide + Allure**.
 
-**Relatórios (GitHub Pages):** https://alexander2005rj.github.io/xxx
+**Relatórios (GitHub Pages):** https://alexander2005rj.github.io/selenide-web-test/
 
 ---
 
@@ -69,7 +69,7 @@ mvn -q clean test && mvn allure:report && mvn allure:serve
 
 ### 3) Testar via **GitHub Actions**
 
-> A execução está automática. Sempre que algo for enviado para main, a pipeline será executada. Depois disso, os resultados do `Allure Reports` ficam disponíveis na **GitHub Pages**: `https://alexander2005rj.github.io/xxx/`.
+> A execução está automática. Sempre que algo for enviado para main, a pipeline será executada. Depois disso, os resultados do `Allure Reports` ficam disponíveis na **GitHub Pages**: https://alexander2005rj.github.io/selenide-web-test/.
 
 
 
@@ -91,7 +91,7 @@ Cobertura dos pontos:
 
 ## 🔧 Notas de Implementação (Automação)
 
-* **Core**: usa `RequestSpecification` comum (baseURI, content‑type, logging condicional), `ResponseSpecification` por endpoint (status esperado, tempo máximo, headers);
-* **Pages**: são os `Tests` criados para cada `endpoint` testado.
-* **Tests**: criados para `reuso` durante os testes contidos nas `Specs`.
+* **Core**: usa `BaseTest` comum (definição de `browser` e `capabilities`, `listeners` do `Selenide` e `Allure`, inclusão de `screenshot` no `tearDown`).
+* **Pages**: onde são mapeadas as páginas no padrão **Page Object Models** (`locators` e comportamentos) para reuso nos testes. 
+* **Tests**: onde são criados os testes que irão utilizar os comportamentos de página descritos em `pages`.
 * **Resources/allure.properties**: destinado como propriedade para definir o `results directory` do `Allure Reports`.
