@@ -1,0 +1,1 @@
+[{"uid":"52c82a6bba50c12e","name":"shoulSearchForATerm","time":{"start":1761154689269,"stop":1761154709472,"duration":20203},"status":"passed","severity":"critical"},{"uid":"1303ee3df2397d39","name":"shoulSearchForAnInvalidTerm","time":{"start":1761154709639,"stop":1761154711961,"duration":2322},"status":"passed","severity":"critical"}]
